@@ -1,0 +1,63 @@
+{
+  "kant": {
+    "topp": 17,
+    "vanster": 17,
+    "botten": 14,
+    "hoger": 17
+  },
+  "overlapp": 3,
+  "holje": "holje.png",
+  "slice": {
+    "topp": 370,
+    "vanster": 380,
+    "botten": 370,
+    "hoger": 380
+  },
+  "figurer": [
+    {
+      "bild": "figur-blad-topp.png",
+      "ankare": "topp",
+      "bredd": 0.42,
+      "minBredd": 91,
+      "maxBredd": 378,
+      "x": -0.11,
+      "y": 0,
+      "inskjut": 0.176,
+      "proportion": 0.4593
+    },
+    {
+      "bild": "figur-lian-hoger.png",
+      "ankare": "hoger",
+      "bredd": 0.52,
+      "minBredd": 112,
+      "maxBredd": 468,
+      "x": 0,
+      "y": 0.02,
+      "inskjut": 0.06,
+      "proportion": 6.2903
+    }
+  ],
+  "skala": {
+    "kortsida": 360,
+    "minsta": 0.6,
+    "storsta": 2.5
+  },
+  "oppning": {
+    "topp": 79,
+    "vanster": 80,
+    "botten": 74,
+    "hoger": 80
+  },
+  "utstick": {
+    "topp": 20,
+    "vanster": 20,
+    "botten": 20,
+    "hoger": 20
+  },
+  "overhang": {
+    "topp": 20,
+    "vanster": 20,
+    "botten": 20,
+    "hoger": 20
+  }
+}

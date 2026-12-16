@@ -1,0 +1,207 @@
+/* VHS-hyllan (vhs.js). En bokhylla i mörk valnöt med kassetter som står med ryggen utåt.
+   Måtten följer --h (kassettens höjd) och --w (ryggens bredd), som vhs.js sätter i hela punkter. */
+
+#hc-samling .hc-vy-vhs {
+  --h: 100px;
+  --w: 20px;
+  --tjock: 8px;
+  --sidor: 14px;
+  --papper: #f3ecda;
+  --ram: #6b4326;
+}
+#hc-samling .vhs-vagg {
+  position: absolute; inset: 0;
+  overflow-x: hidden; overflow-y: auto;
+  overscroll-behavior: contain;
+  /* Hyllans bakstycke: mörka valnötsbrädor med ådring. */
+  background:
+    repeating-linear-gradient(90deg, rgba(0,0,0,0) 0 37px, rgba(0,0,0,.22) 37px 38px, rgba(0,0,0,0) 38px 113px),
+    repeating-linear-gradient(91deg, rgba(255,210,160,.025) 0 3px, rgba(0,0,0,.05) 3px 7px, rgba(255,210,160,0) 7px 13px),
+    radial-gradient(120% 70% at 50% 0%, #4a3122 0%, #2e1f16 60%, #22170f 100%);
+  scrollbar-width: thin;
+  scrollbar-color: #8a5a2b transparent;
+}
+#hc-samling .vhs-vagg::-webkit-scrollbar { width: 7px; }
+#hc-samling .vhs-vagg::-webkit-scrollbar-track { background: transparent; }
+#hc-samling .vhs-vagg::-webkit-scrollbar-thumb { background: rgba(170, 115, 60, .7); border-radius: 4px; }
+
+#hc-samling .vhs-innehall { position: relative; min-height: 100%; }
+
+/* Hyllans gavlar till vänster och höger. */
+#hc-samling .vhs-innehall::before,
+#hc-samling .vhs-innehall::after {
+  content: ""; position: absolute; top: 0; bottom: 0; width: calc(var(--sidor) * 0.55); z-index: 3; pointer-events: none;
+  background: linear-gradient(90deg, #4f2f18, var(--ram) 40%, #8a5a33 70%, #5a361c);
+}
+#hc-samling .vhs-innehall::before { left: 0; box-shadow: 4px 0 8px rgba(0,0,0,.45); }
+#hc-samling .vhs-innehall::after { right: 0; transform: scaleX(-1); box-shadow: 4px 0 8px rgba(0,0,0,.45); }
+
+/* Hyllplanet: ovansidan syns som en ljus remsa, framkanten är en tjockare bräda med skugga under. */
+#hc-samling .vhs-plan {
+  position: absolute; left: 0; right: 0; height: var(--tjock); z-index: 2; pointer-events: none;
+  background:
+    linear-gradient(180deg, #d8a56b 0 18%, #b47b43 18% 30%, #9a6533 30% 82%, #6e4421 82%);
+  box-shadow: 0 calc(var(--tjock) * 0.5) calc(var(--tjock) * 1.1) rgba(0,0,0,.55);
+}
+/* Skuggan som hyllplanet ovanför kastar på bakstycket. */
+#hc-samling .vhs-plan::after {
+  content: ""; position: absolute; left: 0; right: 0; top: 100%; height: calc(var(--h) * 0.22);
+  background: linear-gradient(180deg, rgba(0,0,0,.35), transparent);
+}
+
+/* Kassetten. Placeras med transform av vhs.js och glider till sin nya plats när en tas bort. */
+#hc-samling .vhs-kassett {
+  position: absolute; left: 0; top: 0;
+  width: var(--w); height: var(--h);
+  z-index: 1;
+  cursor: pointer;
+  transition: transform .28s cubic-bezier(.2,.75,.25,1);
+}
+#hc-samling .vhs-kassett.hovrad,
+#hc-samling .vhs-kassett.aktuell,
+#hc-samling .vhs-kassett.drar { z-index: 4; }
+
+#hc-samling .vhs-rygg {
+  --hylsa: #1d1b1c;
+  --kant: rgba(255,255,255,.12);
+  position: absolute; inset: 0;
+  box-sizing: border-box;
+  border-radius: 1.5px;
+  display: flex; flex-direction: column; align-items: stretch;
+  padding: 3px 2px 2px;
+  gap: 3px;
+  /* Plastfodralets räfflor och ljuset i kanterna. */
+  background:
+    linear-gradient(90deg, var(--kant), transparent 18%, transparent 80%, rgba(0,0,0,.35)),
+    repeating-linear-gradient(180deg, rgba(255,255,255,.035) 0 1px, transparent 1px 3px),
+    var(--hylsa);
+  box-shadow: 0 0 0 .5px rgba(0,0,0,.6), 1px 0 2px rgba(0,0,0,.35);
+  transform-origin: 50% 100%;
+  transition: transform .18s cubic-bezier(.2,.8,.3,1), box-shadow .18s ease-out;
+}
+#hc-samling .hylsa-svart { --hylsa: #1d1b1c; }
+#hc-samling .hylsa-bla { --hylsa: #22304f; }
+#hc-samling .hylsa-rod { --hylsa: #5e1c1a; }
+#hc-samling .hylsa-gron { --hylsa: #243d30; }
+#hc-samling .hylsa-gradde { --hylsa: #d9ccae; --kant: rgba(255,255,255,.4); }
+#hc-samling .hylsa-senap { --hylsa: #b88a24; --kant: rgba(255,240,200,.35); }
+
+/* Hovring och den aktuella kassetten vid tangentbläddring: kassetten dras ut en bit mot betraktaren. */
+#hc-samling .vhs-kassett.hovrad .vhs-rygg,
+#hc-samling:focus-visible .vhs-kassett.aktuell .vhs-rygg {
+  transform: translateY(calc(var(--h) * -0.05)) scale(1.06);
+  box-shadow: 0 0 0 .5px rgba(0,0,0,.6), 0 calc(var(--h) * 0.05) calc(var(--h) * 0.08) rgba(0,0,0,.6);
+}
+#hc-samling:focus-visible .vhs-kassett.aktuell .vhs-rygg { outline: 2px solid #e3b341; outline-offset: 1px; }
+/* Klick: kassetten dras ut ur hyllan och lutar lite, som när man tar den med handen. */
+#hc-samling .vhs-kassett.drar .vhs-rygg {
+  transform: translateY(calc(var(--h) * -0.2)) scale(1.14) rotate(-3deg);
+  box-shadow: 0 0 0 .5px rgba(0,0,0,.6), 0 calc(var(--h) * 0.1) calc(var(--h) * 0.14) rgba(0,0,0,.65);
+  transition-duration: .34s;
+}
+
+/* Det lilla omslaget överst på ryggen. */
+#hc-samling .vhs-bild {
+  flex: none; position: relative;
+  height: calc(var(--w) - 4px);
+  border-radius: 1px;
+  overflow: hidden;
+  background: #3a3433;
+  box-shadow: 0 0 0 1px rgba(0,0,0,.4);
+}
+#hc-samling .vhs-bild img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; transform: scale(1.34);   /* hqdefault är 4:3 med svarta band */
+}
+/* Inget omslag: en liten kassettspole i stället. */
+#hc-samling .vhs-bild.saknas {
+  background:
+    radial-gradient(circle, #1a1515 0 18%, #cfc6b4 19% 34%, #3a3433 35%);
+}
+
+/* Etiketten: ett vitt klistermärke med en färgad rand. Titeln läses nedifrån och upp. */
+#hc-samling .vhs-etikett {
+  flex: 1 1 auto; min-height: 0;
+  writing-mode: vertical-rl;
+  transform: rotate(calc(180deg + var(--lutning, 0deg)));
+  display: flex; flex-direction: column; align-items: stretch; justify-content: center;
+  gap: 1px; text-align: center;
+  overflow: hidden;
+  padding: 4px 1px;
+  border-radius: 1.5px;
+  background:
+    linear-gradient(90deg, transparent 0 calc(100% - 2px), var(--remsa, #c4392f) calc(100% - 2px)),
+    linear-gradient(90deg, #f7f1e2, var(--papper));
+  box-shadow: 0 0 0 .5px rgba(0,0,0,.25), inset 0 0 3px rgba(150,120,70,.25);
+  color: var(--black, #1f2b66);
+}
+#hc-samling .vhs-titel {
+  flex: none;
+  font: calc(var(--w) * 0.5) / 1 "Marker Felt", "Bradley Hand", cursive;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+#hc-samling .vhs-kanal {
+  flex: none;
+  font: calc(var(--w) * 0.3) / 1 "Marker Felt", "Bradley Hand", cursive;
+  opacity: .72;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+#hc-samling .vhs-kanal:empty { display: none; }
+
+/* Längst ner på ryggen: bandlängden, präglad i plasten. */
+#hc-samling .vhs-marke {
+  flex: none;
+  font: 700 calc(var(--w) * 0.24) / 1 Futura, "Avenir Next", sans-serif;
+  letter-spacing: .02em;
+  text-align: center;
+  color: rgba(255,255,255,.38);
+  padding-bottom: 1px;
+}
+#hc-samling .hylsa-gradde .vhs-marke,
+#hc-samling .hylsa-senap .vhs-marke { color: rgba(40,25,10,.45); }
+
+/* Smala ryggar: kanalen och bandlängden får inte plats. */
+#hc-samling .vhs-vagg.smal .vhs-kanal,
+#hc-samling .vhs-vagg.smal .vhs-marke { display: none; }
+
+/* Det stora omslaget bredvid kassetten under muspekaren. Tar aldrig emot klick. */
+#hc-samling .vhs-omslag {
+  position: absolute; z-index: 6; pointer-events: none;
+  box-sizing: border-box;
+  padding: 5px 5px 6px;
+  background: var(--papper);
+  color: #1f2b66;
+  border-radius: 2px;
+  box-shadow: 0 8px 22px rgba(0,0,0,.55), 0 0 0 1px rgba(0,0,0,.2);
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity .12s ease-out, transform .12s ease-out;
+}
+#hc-samling .vhs-omslag.syns { opacity: 1; transform: none; }
+#hc-samling .vhs-ostor {
+  position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 1px;
+  background: radial-gradient(circle at 30% 50%, #1a1515 0 9%, #cfc6b4 10% 19%, #3a3433 20% 30%, transparent 31%),
+              radial-gradient(circle at 70% 50%, #1a1515 0 9%, #cfc6b4 10% 19%, #3a3433 20% 30%, transparent 31%),
+              #2a2524;
+}
+#hc-samling .vhs-ostor img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+#hc-samling .vhs-omslag.utanbild .vhs-ostor img { display: none; }
+#hc-samling .vhs-otitel {
+  margin-top: 5px;
+  font: 14px / 1.15 "Marker Felt", "Bradley Hand", cursive;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+#hc-samling .vhs-okanal {
+  margin-top: 2px;
+  font: 11px / 1.2 "American Typewriter", "Courier New", serif;
+  color: #6b5640;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+#hc-samling .vhs-okanal:empty { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  #hc-samling .vhs-kassett { transition: none; }
+  #hc-samling .vhs-rygg { transition: none; }
+  #hc-samling .vhs-kassett.drar .vhs-rygg { transition: none; }
+  #hc-samling .vhs-omslag { transition: none; transform: none; }
+}

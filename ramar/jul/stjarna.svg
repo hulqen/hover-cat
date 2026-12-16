@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="400" height="100" viewBox="0 0 400 100">
+<defs>
+ <linearGradient id="leaf" x2="0" y2="1"><stop stop-color="#8eaa59"/><stop offset=".5" stop-color="#326947"/><stop offset=".54" stop-color="#104338"/><stop offset="1" stop-color="#082426"/></linearGradient>
+ <radialGradient id="berry" cx=".3" cy=".25"><stop stop-color="#ffc0a3"/><stop offset=".38" stop-color="#f0323b"/><stop offset="1" stop-color="#930822"/></radialGradient>
+ <g id="sprig">
+  <path d="M184 36L2 17L25 26L86 33L60 39L172 44" fill="#cf924d"/>
+  <g fill="url(#leaf)" stroke="#dfb361" stroke-width="1.8">
+   <path d="M151 36Q120 44 108 57Q95 48 69 55Q79 43 72 33Q98 38 110 26Z"/>
+   <path d="M168 36Q138 23 126 7Q114 17 87 6Q92 20 73 23Q98 30 104 41Z"/>
+   <path d="M182 38Q147 34 134 50Q126 46 99 67Q125 61 133 74Q154 54 182 54Z"/>
+  </g>
+  <g fill="url(#berry)" stroke="#631829" stroke-width="1.5"><circle cx="151" cy="25" r="12"/><circle cx="139" cy="42" r="11"/><circle cx="161" cy="45" r="11"/></g>
+ </g>
+ <g id="ray"><path d="M0 0L-9 -16L0 -47L9 -16Z" fill="#ffe395" stroke="#8a5120" stroke-width="1.5"/><path d="M0 0V-45L9 -16Z" fill="#bd722a"/></g>
+</defs>
+<use xlink:href="#sprig"/><use xlink:href="#sprig" transform="translate(400) scale(-1 1)"/>
+<g transform="translate(200 49)">
+<circle r="33" fill="#671024" stroke="#eec678" stroke-width="3"/>
+<use xlink:href="#ray"/><use xlink:href="#ray" transform="rotate(90)"/><use xlink:href="#ray" transform="rotate(180)"/><use xlink:href="#ray" transform="rotate(270)"/>
+<g transform="rotate(45) scale(.8)"><use xlink:href="#ray"/><use xlink:href="#ray" transform="rotate(90)"/><use xlink:href="#ray" transform="rotate(180)"/><use xlink:href="#ray" transform="rotate(270)"/></g>
+<circle r="7" fill="#fff9d6"/>
+</g></svg>

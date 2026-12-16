@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="sv"><head>
+<meta charset="utf-8">
+<title>Ramverkstaden – Hover Cat</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/verkstad.css">
+</head><body>
+<header>
+  <h1>Ramverkstaden</h1>
+  <label class="falt">Motiv
+    <select id="motiv">
+      <option value="tv">Tv-apparat</option>
+      <option value="fonster">Fönster</option>
+      <option value="djungel">Djungel</option>
+      <option value="katter">Katter</option>
+    </select>
+  </label>
+  <div class="segment" id="lagen" role="group" aria-label="Storlek">
+    <button data-lage="liten" class="vald">Liten <small>480×270</small></button>
+    <button data-lage="stor">Stor <small>1280×720</small></button>
+    <button data-lage="staende">Stående <small>300×533</small></button>
+  </div>
+  <span id="zoom" class="dampad"></span>
+  <span class="flex"></span>
+  <label class="kryss"><input type="checkbox" id="visaRegler" checked> Visa regler</label>
+  <button id="penna" title="Rita markeringar (P)">Penna</button>
+  <button id="angra" title="Ångra (⌘Z)">Ångra</button>
+  <button id="gorOm" title="Gör om (⇧⌘Z)">Gör om</button>
+</header>
+
+<main>
+  <section id="skrivbord">
+    <div id="bakfonster" aria-hidden="true"><div class="titelrad"></div><div class="rad"></div><div class="rad kort"></div><div class="rad"></div></div>
+    <div id="fonster">
+      <iframe id="scen" src="/scen.html" title="Ramen som i appen"></iframe>
+      <div id="regler"></div>
+      <div id="markorer"></div>
+      <canvas id="pennduk"></canvas>
+      <div id="fonsterkant"><span>fönstrets kant</span></div>
+    </div>
+  </section>
+
+  <aside>
+    <section>
+      <h2>Figurer</h2>
+      <ul id="figurlista"></ul>
+      <div class="rad-knappar">
+        <select id="nyFigur" aria-label="Bild för ny figur"></select>
+        <button id="laggTill">Lägg till figur</button>
+      </div>
+    </section>
+
+    <section id="egenskaper" hidden>
+      <h2 id="egenskaperRubrik">Figur</h2>
+      <label class="falt">Fäste
+        <select id="ankare">
+          <option value="topp-vanster">Överkant, från vänster</option>
+          <option value="topp">Överkant, mitten</option>
+          <option value="topp-hoger">Överkant, från höger</option>
+          <option value="vanster">Vänster sida, mitten</option>
+          <option value="vanster-topp">Vänster sida, från toppen</option>
+          <option value="hoger">Höger sida, mitten</option>
+          <option value="hoger-topp">Höger sida, från toppen</option>
+          <option value="botten-vanster">Underkant, från vänster</option>
+          <option value="botten">Underkant, mitten</option>
+          <option value="botten-hoger">Underkant, från höger</option>
+        </select>
+      </label>
+      <label class="falt">Storlek <span id="storlekVarde" class="dampad"></span>
+        <input type="range" id="bredd" min="0.03" max="1.2" step="0.005">
+      </label>
+      <div class="tal">
+        <label>x <input type="number" id="x" step="0.005"></label>
+        <label>y <input type="number" id="y" step="0.005"></label>
+        <label>inskjut <input type="number" id="inskjut" step="0.002"></label>
+      </div>
+      <label class="kryss"><input type="checkbox" id="enhet"> Läget räknas i kortsidor (samma läge liggande och stående)</label>
+      <div class="rad-knappar">
+        <button id="duplicera">Duplicera</button>
+        <button id="taBort" class="fara">Ta bort</button>
+      </div>
+      <p class="hjalp">Dra figuren för att flytta den. Scrolla över den för att ändra storleken. Piltangenterna flyttar en punkt, med Skift tio. Håll Skift medan du drar för att låsa riktningen.</p>
+    </section>
+
+    <section>
+      <h2>Regler</h2>
+      <ul id="regelstatus"></ul>
+    </section>
+
+    <section id="pennpanel" hidden>
+      <h2>Markering</h2>
+      <p class="hjalp">Rita med röd penna på scenen. Strecken sparas per motiv och storlek.</p>
+      <textarea id="anteckning" rows="4" placeholder="Anteckning, till exempel: katten ska ligga längre till vänster"></textarea>
+      <div class="rad-knappar">
+        <button id="rensaPenna">Sudda strecken</button>
+        <button id="sparaMarkering" class="primar">Spara markering</button>
+      </div>
+    </section>
+
+    <section class="spara">
+      <div class="rad-knappar">
+        <button id="sparaRam" class="primar">Spara ram</button>
+        <button id="laddaOm">Läs in filen igen</button>
+      </div>
+      <p id="andrat" class="dampad"></p>
+    </section>
+  </aside>
+</main>
+
+<div id="besked" role="status" aria-live="polite" hidden></div>
+
+<footer>Verkstaden ritar ramen med samma <code>web/ram.js</code> och <code>web/ram.css</code> som Hover Cat. <b>Spara ram</b> skriver <code>ramar/&lt;motiv&gt;/ram.json</code>, som appen läser in nästa gång den byggs med <code>bygg.sh</code>. Reglerna är desamma som i Swift-testerna.</footer>
+
+<script src="/verkstad.js"></script>
+</body></html>

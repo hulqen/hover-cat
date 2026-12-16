@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="400" height="88" viewBox="0 0 400 88">
+<defs><linearGradient id="metal" x2="0" y2="1"><stop stop-color="#fff3ac"/><stop offset=".32" stop-color="#c7803c"/><stop offset=".64" stop-color="#ffdc84"/><stop offset="1" stop-color="#874318"/></linearGradient>
+<path id="wing" d="M174 31H6L42 41H161V45H46L84 54H162V58H102L138 67H177Z" fill="url(#metal)" stroke="#42261b" stroke-width="2"/></defs>
+<use xlink:href="#wing"/><use xlink:href="#wing" transform="translate(400) scale(-1 1)"/>
+<circle cx="200" cy="44" r="41" fill="#082624" stroke="url(#metal)" stroke-width="5"/>
+<path d="M172 18L190 31Q200 28 210 31L228 18L226 44Q231 65 200 72Q169 65 174 44Z" fill="url(#metal)"/>
+<path d="M181 44Q193 42 195 52Q184 54 181 44M219 44Q207 42 205 52Q216 54 219 44M195 57H205L200 62Z" fill="#162621"/></svg>

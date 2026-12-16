@@ -1,0 +1,47 @@
+{
+  "kant": {
+    "topp": 22,
+    "vanster": 22,
+    "botten": 34,
+    "hoger": 23
+  },
+  "overlapp": 3,
+  "holje": "holje.png",
+  "slice": {
+    "topp": 82,
+    "vanster": 84,
+    "botten": 123,
+    "hoger": 270
+  },
+  "figurer": [
+    {
+      "bild": "figur-hangvaxt.png",
+      "ankare": "vanster-topp",
+      "bredd": 0.51,
+      "minBredd": 110,
+      "maxBredd": 459,
+      "x": 0,
+      "y": -0.04,
+      "inskjut": 0.09,
+      "proportion": 2.0306,
+      "enhet": "kortsida"
+    }
+  ],
+  "skala": {
+    "kortsida": 360,
+    "minsta": 0.6,
+    "storsta": 2.5
+  },
+  "oppning": {
+    "topp": 82,
+    "vanster": 84,
+    "botten": 123,
+    "hoger": 86
+  },
+  "overhang": {
+    "topp": 0,
+    "vanster": 38,
+    "botten": 0,
+    "hoger": 0
+  }
+}

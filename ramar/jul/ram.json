@@ -1,0 +1,12 @@
+{
+  "kant": {"topp": 20, "hoger": 20, "botten": 20, "vanster": 20},
+  "overlapp": 3,
+  "holje": "holje.svg",
+  "slice": {"topp": 150, "hoger": 150, "botten": 150, "vanster": 150},
+  "oppning": {"topp": 44, "hoger": 44, "botten": 44, "vanster": 44},
+  "skala": {"kortsida": 360, "minsta": 0.6, "storsta": 2.5},
+  "figurer": [
+    {"bild":"stjarna.svg","ankare":"topp","bredd":0.31,"minBredd":67,"maxBredd":279,"x":0,"y":0,"inskjut":0.032,"proportion":0.25},
+    {"bild":"katt.svg","ankare":"botten","bredd":0.28,"minBredd":60,"maxBredd":252,"x":0,"y":0,"inskjut":0.012,"proportion":0.22}
+  ]
+}

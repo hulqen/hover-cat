@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<title>Samlingen – provsida</title>
+<!-- Provsida för samlingen. Körs i en vanlig webbläsare från projektmappen, t.ex.
+     python3 -m http.server 8765 och http://localhost:8765/web/samling-prov.html
+     Parametrar: ?antal=300 (antal videor), ?vy=skivback|vhs, ?b=420&h=480 (rutans mått, annars hela fönstret)
+     Tangenten O öppnar samlingen igen när den är stängd. Följer inte med i appen (bygg.sh tar bort den). -->
+<style>
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+  #tips { position: absolute; inset: 0; color: #fff; font: 14px -apple-system, sans-serif;
+    display: flex; align-items: center; justify-content: center; text-align: center; }
+</style>
+<link rel="stylesheet" href="skivback.css">
+<link rel="stylesheet" href="vhs.css">
+<script src="samling.js"></script>
+<script src="skivback.js"></script>
+<script src="vhs.js"></script>
+</head>
+<body>
+<div id="tips">Tryck O för att öppna samlingen.</div>
+<script>
+(function () {
+  const q = new URLSearchParams(location.search);
+  // ?b=420&h=480 visar provsidan i en ruta av exakt den storleken (som appens fönster), oberoende av webbläsarens storlek.
+  if (q.get('b') && window === window.top) {
+    const b = Number(q.get('b')), h = Number(q.get('h') || 480);
+    q.delete('b'); q.delete('h');
+    document.body.innerHTML = '';
+    document.body.style.background = '#555';
+    const f = document.createElement('iframe');
+    f.src = location.pathname + '?' + q.toString();
+    f.style.cssText = 'position:absolute;left:10px;top:10px;border:0;width:' + b + 'px;height:' + h + 'px';
+    // Är webbläsaren mindre än rutan skalas rutan ner, så att hela syns.
+    const k = Math.min(1, (innerWidth - 20) / b, (innerHeight - 20) / h);
+    f.style.transform = 'scale(' + k + ')';
+    f.style.transformOrigin = '0 0';
+    document.body.appendChild(f);
+    f.addEventListener('load', () => f.contentWindow.focus());
+    return;
+  }
+  const antal = Number(q.get('antal') || 300);
+  let vy = q.get('vy') || 'skivback';
+
+  const ord = ['Sågverket', 'Vinterväg', 'Lastbilen', 'Kvarnen', 'Höstljus', 'Jazz', 'Katter', 'Motorn', 'Djungeln',
+    'Bakning', 'Surdeg', 'Fjällen', 'Spårvagn', 'Synth', 'Radio', 'Verkstad', 'Hamnen', 'Nattåg', 'Skärgård', 'Vinyl'];
+  const kanaler = ['Johans kanal', 'Kvarnbladet', 'Retro-TV', 'Lastbilsliv', 'Jazzhörnan', null];
+  // Elva tecken som YouTubes id, och unika (talet fylls ut med nollor så att t.ex. 1 och 69 = "1x" inte krockar).
+  const id = (i) => 'prov' + i.toString(36).padStart(3, '0') + 'xxxx';
+
+  // Färgade platshållaromslag, 4:3 som YouTubes hqdefault.
+  function omslag(i) {
+    const h = (i * 47) % 360, h2 = (h + 40) % 360;
+    const motiv = i % 3 === 0
+      ? '<circle cx="240" cy="180" r="120" fill="hsl(' + h2 + ' 70% 60%)"/>'
+      : i % 3 === 1
+        ? '<rect x="90" y="60" width="300" height="240" fill="none" stroke="hsl(' + h2 + ' 80% 70%)" stroke-width="26"/>'
+        : '<path d="M0 360 L240 70 L480 360Z" fill="hsl(' + h2 + ' 60% 55%)"/>';
+    const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360">'
+      + '<rect width="480" height="360" fill="hsl(' + h + ' 55% 35%)"/>' + motiv
+      + '<text x="240" y="200" font-family="Futura" font-size="64" text-anchor="middle" fill="#fff">' + (i + 1) + '</text></svg>';
+    return 'data:image/svg+xml,' + encodeURIComponent(svg);
+  }
+
+  const lista = [];
+  for (let i = 0; i < antal; i++) {
+    const post = {
+      id: id(i),
+      titel: ord[i % ord.length] + ' ' + (i % 4 === 0 ? 'och ' + ord[(i * 7) % ord.length].toLowerCase() + ' en lång titel som inte får plats' : 'del ' + (i + 1)),
+      kanal: kanaler[i % kanaler.length],
+      staende: i % 7 === 0,
+      tillagd: new Date(Date.now() - i * 3600e3).toISOString(),
+    };
+    if (i % 9 !== 4) post.omslag = omslag(i);   // var nionde saknar omslag och visar det neutrala fodralet
+    lista.push(post);
+  }
+
+  const logg = (...a) => console.log('[samling]', ...a);
+  hc.provSkicka = (m) => {
+    logg(JSON.stringify(m));
+    if (m.typ === 'tabort') { const i = lista.findIndex((p) => p.id === m.id); if (i >= 0) lista.splice(i, 1); }
+    if (m.typ === 'bytVy') vy = m.vy;
+  };
+
+  function oppna() { hc.visaSamling(JSON.stringify(lista), vy); }
+  document.addEventListener('keydown', (e) => { if (!hc.samlingOppen && (e.key === 'o' || e.key === 'O')) oppna(); });
+
+  oppna();
+})();
+</script>
+</body>
+</html>

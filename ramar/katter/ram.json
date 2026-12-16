@@ -1,0 +1,70 @@
+{
+  "kant": {
+    "topp": 34,
+    "vanster": 36,
+    "botten": 49,
+    "hoger": 32
+  },
+  "overlapp": 3,
+  "holje": "holje.png",
+  "slice": {
+    "topp": 160,
+    "vanster": 200,
+    "botten": 160,
+    "hoger": 200
+  },
+  "figurer": [
+    {
+      "bild": "figur-katt-ligger.png",
+      "ankare": "botten-vanster",
+      "bredd": 0.325,
+      "minBredd": 70,
+      "maxBredd": 292,
+      "x": 0.3244,
+      "y": 0,
+      "inskjut": 0.1189,
+      "proportion": 0.7411,
+      "enhet": "kortsida"
+    },
+    {
+      "bild": "figur-katt-sover.png",
+      "ankare": "topp-hoger",
+      "bredd": 0.295,
+      "minBredd": 64,
+      "maxBredd": 266,
+      "x": 0.0115,
+      "y": 0,
+      "inskjut": 1.2036,
+      "proportion": 0.6926
+    },
+    {
+      "bild": "figur-garn.png",
+      "ankare": "topp-vanster",
+      "bredd": 0.2178,
+      "minBredd": 47,
+      "maxBredd": 197,
+      "x": -0.0458,
+      "y": 0,
+      "inskjut": -0.0529,
+      "proportion": 0.4481,
+      "enhet": "kortsida"
+    }
+  ],
+  "skala": {
+    "kortsida": 360,
+    "minsta": 0.6,
+    "storsta": 2.5
+  },
+  "oppning": {
+    "topp": 102,
+    "vanster": 108,
+    "botten": 144,
+    "hoger": 98
+  },
+  "overhang": {
+    "topp": 28,
+    "vanster": 0,
+    "botten": 46,
+    "hoger": 0
+  }
+}

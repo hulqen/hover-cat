@@ -1,0 +1,28 @@
+{
+  "kant": {
+    "topp": 20,
+    "vanster": 23,
+    "botten": 48,
+    "hoger": 25
+  },
+  "overlapp": 3,
+  "holje": "holje.png",
+  "slice": {
+    "topp": 120,
+    "vanster": 120,
+    "botten": 200,
+    "hoger": 400
+  },
+  "figurer": [],
+  "skala": {
+    "kortsida": 360,
+    "minsta": 0.6,
+    "storsta": 2.5
+  },
+  "oppning": {
+    "topp": 57,
+    "vanster": 64,
+    "botten": 127,
+    "hoger": 69
+  }
+}

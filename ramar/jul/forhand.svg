@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="720" viewBox="0 0 1280 720">
+<defs>
+ <linearGradient id="brass" x2=".95" y2=".35">
+  <stop stop-color="#804721"/><stop offset=".14" stop-color="#ffdf90"/><stop offset=".33" stop-color="#ae6632"/><stop offset=".55" stop-color="#f8c770"/><stop offset=".74" stop-color="#975329"/><stop offset=".92" stop-color="#ffe4a3"/><stop offset="1" stop-color="#9e612e"/>
+ </linearGradient>
+ <radialGradient id="enamel"><stop stop-color="#25706a"/><stop offset="1" stop-color="#072322"/></radialGradient>
+ <radialGradient id="ruby" cx=".35" cy=".24" r=".8"><stop stop-color="#ffbaa0"/><stop offset=".22" stop-color="#dc293b"/><stop offset=".76" stop-color="#830824"/><stop offset="1" stop-color="#390e1d"/></radialGradient>
+ <g id="wing">
+  <path d="M25 25H146L128 30H77L68 38H48Z" fill="url(#brass)"/>
+  <path d="M68 19H121M75 34H110" stroke="#d3944a" stroke-width="2"/>
+  <path d="M51 25L60 16L69 25L60 34Z" fill="#ffda87"/><circle cx="60" cy="25" r="5.6" fill="url(#ruby)"/>
+ </g>
+ <g id="fan">
+  <path d="M0 0L-10 -51Q0 -57 10 -51Z" fill="url(#brass)" stroke="#532f1a" stroke-width="1.5"/>
+  <path d="M0 0L-3 -48L3 -48Z" fill="#753618"/>
+ </g>
+ <g id="corner">
+  <path d="M17 17H47V38H83V51H70V70H51V83H38V47H17Z" fill="#132323" stroke="url(#brass)" stroke-width="3"/>
+  <use xlink:href="#wing"/><use xlink:href="#wing" transform="matrix(0 1 1 0 0 0)"/>
+  <g transform="translate(24 24) rotate(135)">
+   <use xlink:href="#fan" transform="rotate(-40) scale(.8)"/><use xlink:href="#fan" transform="rotate(40) scale(.8)"/>
+   <use xlink:href="#fan" transform="rotate(-20) scale(.98)"/><use xlink:href="#fan" transform="rotate(20) scale(.98)"/>
+   <use xlink:href="#fan" transform="scale(1.14)"/>
+  </g>
+  <circle cx="25" cy="25" r="11" fill="url(#ruby)" stroke="#f1bf65" stroke-width="3"/>
+ </g>
+</defs>
+<g fill="none">
+ <rect x="22" y="22" width="1236" height="676" rx="9" stroke="#20130f" stroke-width="44"/>
+ <rect x="22" y="22" width="1236" height="676" rx="5" stroke="url(#brass)" stroke-width="39"/>
+ <rect x="22" y="22" width="1236" height="676" stroke="#361c15" stroke-width="30"/>
+ <rect x="22" y="22" width="1236" height="676" stroke="#ffda84" stroke-width="25"/>
+ <rect x="22" y="22" width="1236" height="676" stroke="url(#enamel)" stroke-width="22"/>
+ <rect x="22" y="22" width="1236" height="676" stroke="url(#brass)" stroke-width="2"/>
+ <rect x="39" y="39" width="1202" height="642" stroke="#ffe0a0" stroke-width="2"/>
+</g>
+<use xlink:href="#corner"/><use xlink:href="#corner" transform="translate(1280 0) scale(-1 1)"/>
+<use xlink:href="#corner" transform="translate(0 720) scale(1 -1)"/><use xlink:href="#corner" transform="translate(1280 720) scale(-1 -1)"/>
+</svg>

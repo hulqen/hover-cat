@@ -1,0 +1,12 @@
+{
+  "kant": {"topp": 21, "hoger": 21, "botten": 21, "vanster": 21},
+  "overlapp": 3,
+  "holje": "holje.svg",
+  "slice": {"topp": 214, "hoger": 214, "botten": 214, "vanster": 214},
+  "oppning": {"topp": 52, "hoger": 52, "botten": 52, "vanster": 52},
+  "skala": {"kortsida": 360, "minsta": 0.6, "storsta": 2.5},
+  "figurer": [
+    {"bild":"rosett.svg","ankare":"topp","bredd":0.255,"minBredd":55,"maxBredd":229,"x":0,"y":0,"inskjut":0.052,"proportion":0.42},
+    {"bild":"sovkatt.svg","ankare":"botten","bredd":0.22,"minBredd":47,"maxBredd":198,"x":0,"y":0,"inskjut":0.032,"proportion":0.39}
+  ]
+}

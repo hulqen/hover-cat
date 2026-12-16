@@ -1,0 +1,35 @@
+/* Ramen runt videon. Måtten sätts av ram.js i hela punkter. */
+
+/* #video får sina grundstilar i sidan (main.swift), så att den fyller rutan även utan ram. */
+
+/* Höljet: 9-slice med border-image. Mitten är genomskinlig, och klick går igenom till videon. */
+#hc-holje {
+  position: fixed;
+  left: 0; top: 0; right: 0; bottom: 0;
+  box-sizing: border-box;
+  border-style: solid;
+  /* Inte transparent: då hoppar WebKit över kanten på skärmen, och border-image ritas inte. */
+  border-color: #000;
+  border-image-repeat: stretch;
+  pointer-events: none;
+  z-index: 2;
+}
+
+#hc-figurer {
+  position: fixed;
+  left: 0; top: 0; right: 0; bottom: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 3;
+}
+
+#hc-figurer img {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* Helskärm: ingen ram, videon fyller sidan. */
+.hc-helskarm #hc-holje,
+.hc-helskarm #hc-figurer { display: none; }

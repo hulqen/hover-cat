@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="300" height="126" viewBox="0 0 300 126">
+<defs>
+ <linearGradient id="velvet" x2="0" y2="1"><stop stop-color="#ff9a79"/><stop offset=".15" stop-color="#d83241"/><stop offset=".6" stop-color="#951123"/><stop offset=".88" stop-color="#640b20"/><stop offset="1" stop-color="#c43543"/></linearGradient>
+ <radialGradient id="bell" cx=".33" cy=".27" r=".78"><stop stop-color="#ffffce"/><stop offset=".42" stop-color="#ffc461"/><stop offset=".83" stop-color="#a64d19"/><stop offset="1" stop-color="#ffd076"/></radialGradient>
+ <g id="half" stroke="#f2bc77" stroke-width="2">
+  <path d="M150 43C90 36 96 114 42 100Q34 98 37 105Q70 137 117 96L151 65Z" fill="url(#velvet)"/>
+  <path d="M149 48C113 4 57 -12 47 21C30 87 69 96 147 61Z" fill="url(#velvet)"/>
+  <path d="M145 54Q40 17 51 59Q60 89 145 54" fill="#600d21" stroke="#bd3943"/>
+  <path d="M145 54Q87 12 60 17" fill="none" stroke="#ff8470" stroke-linecap="round" stroke-width="5"/>
+  <circle cx="109" cy="88" r="23" fill="url(#bell)"/>
+  <path d="M92 93Q108 103 126 94M109 98V110" fill="none" stroke="#69371d" stroke-width="4"/>
+ </g>
+</defs>
+<use xlink:href="#half"/><use xlink:href="#half" transform="translate(300) scale(-1 1)"/>
+<rect x="128" y="27" width="44" height="51" rx="17" fill="url(#velvet)" stroke="#e8a355" stroke-width="3"/>
+</svg>

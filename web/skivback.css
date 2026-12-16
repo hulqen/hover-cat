@@ -1,0 +1,213 @@
+/* Skivbacken (skivback.js). En trälåda i CSS 3D, sedd snett ovanifrån, med LP-skivor på rad.
+   Alla mått följer --s, skivans sida i punkter, som skivback.js sätter i hela punkter. */
+
+#hc-samling .sb-scen {
+  --s: 120px;
+  --ek: #c8924f;
+  --ek-mork: #8a5a2b;
+  --ek-ljus: #e0b57a;
+  --papper: #f1e6cc;
+  --blck: #2b2118;
+  position: absolute; inset: 0;
+  perspective: calc(var(--s) * 3.4);
+  perspective-origin: 50% -30%;
+}
+
+/* Bordsskivan som lådan står på. */
+#hc-samling .sb-scen::before {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0;
+  height: calc(var(--golv, calc(var(--s) * 0.2)) + var(--s) * 0.22);
+  background:
+    radial-gradient(60% 70% at 50% 30%, rgba(0,0,0,.45), transparent 70%),
+    linear-gradient(180deg, #4a3326, #2e2019 60%, #231812);
+  box-shadow: 0 -1px 0 rgba(255, 220, 170, .12);
+}
+
+/* Lådan står mitt på bordet. */
+#hc-samling .sb-lada {
+  position: absolute;
+  left: 50%; bottom: var(--golv, calc(var(--s) * 0.2));
+  width: calc(var(--s) * 1.34); height: calc(var(--s) * 0.42);
+  margin-left: calc(var(--s) * -0.67);
+  transform-style: preserve-3d;
+}
+
+/* Lådans delar. Framkanten ligger på z = 0.26 s och bakväggen på z = -0.78 s. */
+#hc-samling .sb-golv,
+#hc-samling .sb-bakvagg,
+#hc-samling .sb-sida,
+#hc-samling .sb-front { position: absolute; bottom: 0; left: 0; transform-origin: 50% 100%; }
+
+#hc-samling .sb-golv {
+  width: 100%; height: calc(var(--s) * 1.04);
+  transform: translateZ(calc(var(--s) * 0.26)) rotateX(90deg);
+  background: linear-gradient(#3b2414, #5a3a20);
+}
+
+#hc-samling .sb-bakvagg {
+  width: 100%; height: 100%;
+  transform: translateZ(calc(var(--s) * -0.78));
+  background:
+    repeating-linear-gradient(180deg, transparent 0 31%, rgba(0,0,0,.45) 31% 34%),
+    linear-gradient(90deg, #6e4521, #8a5a2b 50%, #6e4521);
+}
+
+#hc-samling .sb-sida {
+  width: calc(var(--s) * 1.04); height: 100%;
+  transform-origin: 0 100%;
+  background:
+    repeating-linear-gradient(180deg, transparent 0 31%, rgba(0,0,0,.4) 31% 34%),
+    linear-gradient(90deg, #a5733c, #7a4d24);
+}
+#hc-samling .sb-vanster { left: 0; transform: translateZ(calc(var(--s) * 0.26)) rotateY(90deg); }
+#hc-samling .sb-hoger { left: 100%; transform: translateZ(calc(var(--s) * 0.26)) rotateY(90deg); filter: brightness(.75); }
+
+/* Framsidan: tre brädor med springor, ett handtagshål och en etikett i en mässingshållare. */
+#hc-samling .sb-front {
+  width: 100%; height: 100%;
+  transform: translateZ(calc(var(--s) * 0.26));
+  border-radius: 2px;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.18), transparent 8%),
+    repeating-linear-gradient(180deg, transparent 0 32.3%, rgba(40,20,8,.75) 32.3% 33.3%),
+    repeating-linear-gradient(93deg, rgba(90,50,20,.0) 0 7px, rgba(90,50,20,.16) 7px 8px, rgba(90,50,20,0) 8px 19px),
+    linear-gradient(90deg, var(--ek-mork), var(--ek) 18%, var(--ek-ljus) 50%, var(--ek) 82%, var(--ek-mork));
+  box-shadow: 0 calc(var(--s) * 0.05) calc(var(--s) * 0.12) rgba(0,0,0,.55);
+}
+#hc-samling .sb-grepp {
+  position: absolute; left: 50%; top: 9%;
+  width: 26%; height: 15%; margin-left: -13%;
+  border-radius: 999px;
+  background: radial-gradient(ellipse at 50% 30%, #120a05, #2a170b);
+  box-shadow: 0 1px 0 rgba(255,255,255,.35), inset 0 2px 3px rgba(0,0,0,.8);
+}
+#hc-samling .sb-stampel {
+  position: absolute; left: 5%; top: 10%;
+  font: 600 calc(var(--s) * 0.055) / 1 Futura, "Avenir Next", sans-serif;
+  letter-spacing: .12em; text-transform: uppercase;
+  color: rgba(60, 28, 10, .55);
+  transform: rotate(-3deg);
+}
+#hc-samling .sb-lapp {
+  position: absolute; left: 50%; bottom: 9%;
+  /* Lappen växer uppåt när titeln och kanalen inte ryms, så att kanalen aldrig klipps. */
+  width: 72%; min-height: 58%; margin-left: -36%;
+  box-sizing: border-box; padding: calc(var(--s) * 0.022) calc(var(--s) * 0.04);
+  background: linear-gradient(175deg, #f7eed8, var(--papper));
+  color: var(--blck);
+  border: calc(var(--s) * 0.012) solid #b8913e;
+  border-radius: calc(var(--s) * 0.015);
+  box-shadow: inset 0 0 0 1px rgba(255,240,200,.6), 0 1px 2px rgba(0,0,0,.4);
+  display: flex; flex-direction: column; justify-content: center;
+  overflow: hidden; text-align: center;
+}
+#hc-samling .sb-titel {
+  flex: none;
+  font: max(9px, calc(var(--s) * 0.06)) / 1.12 "American Typewriter", "Courier New", serif;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+#hc-samling .sb-kanal {
+  flex: none;
+  margin-top: 2px;
+  font: max(8px, calc(var(--s) * 0.05)) / 1.1 "American Typewriter", "Courier New", serif;
+  color: #6b5640;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+/* Skivorna */
+#hc-samling .sb-skivor {
+  position: absolute; left: 50%; bottom: 0; width: 0; height: 0;
+  transform-style: preserve-3d;
+}
+#hc-samling .sb-skiva {
+  position: absolute; bottom: 0;
+  left: calc(var(--s) * -0.5);
+  width: var(--s); height: var(--s);
+  transform-origin: 50% 100%;
+  transform-style: preserve-3d;
+  transition: transform .26s cubic-bezier(.2,.75,.25,1), opacity .22s ease-out;
+  cursor: pointer;
+}
+#hc-samling .sb-fram,
+#hc-samling .sb-bak {
+  position: absolute; inset: 0;
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  border-radius: 1px;
+  overflow: hidden;
+}
+#hc-samling .sb-fram {
+  transform: translateZ(1px);
+  background: #b98b5a;
+  box-shadow: 0 0 0 1px rgba(0,0,0,.35);
+}
+#hc-samling .sb-fram img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover;   /* hqdefault är 4:3 med svarta band, en kvadrat ur mitten blir omslaget */
+  transform: scale(1.34);
+}
+/* Fodralets skrynkliga ljus och den slitna kanten, ovanpå omslaget. */
+#hc-samling .sb-fram::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(105deg, rgba(255,255,255,.16), transparent 35%, transparent 70%, rgba(0,0,0,.22)),
+    radial-gradient(circle at 50% 50%, transparent 60%, rgba(0,0,0,.12));
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.12);
+}
+#hc-samling .sb-bak {
+  transform: rotateY(180deg) translateZ(1px);
+  background:
+    repeating-linear-gradient(0deg, transparent 0 9%, rgba(60,35,15,.14) 9% 10%),
+    #a27a4c;
+}
+
+/* Neutralt omslag: ett brunt fodral med hål för etiketten och titeln på maskin. */
+#hc-samling .sb-neutral { position: absolute; inset: 0; background: linear-gradient(160deg, #c49663, #a77a49); }
+#hc-samling .sb-hal {
+  position: absolute; left: 50%; top: 50%;
+  width: 36%; height: 36%; margin: -18% 0 0 -18%;
+  border-radius: 50%;
+  background: radial-gradient(circle, #1a1412 6%, hsl(var(--etikett) 45% 48%) 7% 100%);
+  box-shadow: inset 0 0 0 calc(var(--s) * 0.03) rgba(0,0,0,.55);
+}
+#hc-samling .sb-ntitel {
+  position: absolute; left: 8%; right: 8%; top: 7%;
+  font: calc(var(--s) * 0.075) / 1.15 "American Typewriter", "Courier New", serif;
+  color: #3a2614;
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+}
+
+/* Vinylen ligger i fodralet och glider halvvägs ut åt höger när skivan väljs. */
+#hc-samling .sb-vinyl {
+  position: absolute; left: 4%; top: 4%; width: 92%; height: 92%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, transparent 0 33%, rgba(255,255,255,.05) 34%, transparent 35%),
+    repeating-radial-gradient(circle, #141114 0 1px, #1f1a1f 1.5px 2.5px),
+    #141114;
+  box-shadow: 0 0 0 1px rgba(255,255,255,.22), 0 2px 8px rgba(0,0,0,.6);
+  transition: transform .4s cubic-bezier(.3,.7,.2,1);
+}
+#hc-samling .sb-vinyl::after {
+  content: ""; position: absolute; inset: 0; border-radius: 50%;
+  background: conic-gradient(from 30deg, transparent 0 8%, rgba(255,255,255,.28) 14%, transparent 21% 58%, rgba(255,255,255,.22) 64%, transparent 71%);
+}
+#hc-samling .sb-etikett {
+  position: absolute; left: 34%; top: 34%; width: 32%; height: 32%;
+  border-radius: 50%;
+  background: radial-gradient(circle, #0b090b 0 7%, hsl(var(--etikett) 55% 52%) 8% 100%);
+}
+#hc-samling .sb-skiva.drar .sb-vinyl { transform: translateX(56%) rotate(70deg); }
+
+/* Fokuserad skiva syns med en ljus kant när man bläddrar med tangenterna. */
+#hc-samling .sb-skiva.aktuell .sb-fram { box-shadow: 0 0 0 1px rgba(0,0,0,.4), 0 calc(var(--s) * -0.02) calc(var(--s) * 0.08) rgba(0,0,0,.45); }
+#hc-samling:focus-visible .sb-skiva.aktuell .sb-fram { outline: 2px solid #e3b341; outline-offset: -2px; }
+
+/* Mellanstor ruta: titeln får en rad. Liten ruta: stämpeln och kanalen får inte plats. */
+#hc-samling .sb-scen.mellan .sb-titel { -webkit-line-clamp: 1; }
+#hc-samling .sb-scen.liten .sb-stampel,
+#hc-samling .sb-scen.liten .sb-kanal { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  #hc-samling .sb-skiva { transition: opacity .12s linear; }
+  #hc-samling .sb-vinyl { transition: transform .1s linear; }
+}

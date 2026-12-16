@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="110" viewBox="0 0 160 110">
+<rect width="160" height="110" rx="8" fill="#e63946"/>
+<rect x="14" y="0" width="132" height="13" fill="#3a86ff"/>
+<rect x="14" y="92" width="132" height="18" fill="#2a9d8f"/>
+<rect x="12" y="13" width="136" height="79" fill="#000"/>
+<text x="80" y="62" fill="#fff" font-family="-apple-system, Helvetica" font-size="14" text-anchor="middle">TV</text>
+<text x="80" y="80" fill="#aaa" font-family="-apple-system, Helvetica" font-size="9" text-anchor="middle">platshållare</text>
+</svg>
